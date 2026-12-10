@@ -1,7 +1,6 @@
 // 🔎 BuscaCaras — lógica principal
 // T1: carga de modelos + selección de referencias y colección.
 
-const RUTA_MODELOS = './models';
 const EXTENSIONES_IMAGEN = /\.(jpe?g|png|webp|gif|bmp|avif)$/i;
 
 const estado = {
@@ -14,6 +13,17 @@ const $ = (id) => document.getElementById(id);
 
 // ---------- Modelos ----------
 
+// Los pesos vienen embebidos en models/*.js (window.MODELOS) para que la app
+// funcione abriendo index.html con doble click, sin servidor.
+function cargarRed(red, nombre) {
+  const modelo = window.MODELOS && window.MODELOS[nombre];
+  if (!modelo) throw new Error(`Falta el archivo models/${nombre}.js`);
+  const binario = Uint8Array.from(atob(modelo.datos), (c) => c.charCodeAt(0));
+  const mapaPesos = faceapi.tf.io.decodeWeights(binario.buffer, modelo.pesos);
+  red.loadFromWeightMap(mapaPesos);
+  delete window.MODELOS[nombre]; // liberamos el texto base64
+}
+
 async function cargarModelos() {
   const etiqueta = $('estado-modelos');
   try {
@@ -25,18 +35,16 @@ async function cargarModelos() {
     }
     await faceapi.tf.ready();
 
-    await Promise.all([
-      faceapi.nets.ssdMobilenetv1.loadFromUri(RUTA_MODELOS),
-      faceapi.nets.faceLandmark68Net.loadFromUri(RUTA_MODELOS),
-      faceapi.nets.faceRecognitionNet.loadFromUri(RUTA_MODELOS),
-    ]);
+    cargarRed(faceapi.nets.ssdMobilenetv1, 'ssd_mobilenetv1_model');
+    cargarRed(faceapi.nets.faceLandmark68Net, 'face_landmark_68_model');
+    cargarRed(faceapi.nets.faceRecognitionNet, 'face_recognition_model');
 
     estado.modelosListos = true;
     etiqueta.textContent = `Modelos listos ✅ (backend: ${faceapi.tf.getBackend()})`;
     etiqueta.className = 'estado listo';
   } catch (err) {
     console.error('Error cargando modelos:', err);
-    etiqueta.textContent = '❌ No pudimos cargar los modelos (¿abriste la página con un servidor local?)';
+    etiqueta.textContent = `❌ No pudimos cargar los modelos: ${err.message}`;
     etiqueta.className = 'estado error';
   }
 }

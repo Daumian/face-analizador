@@ -2,7 +2,7 @@
 
 App web 100% local para encontrar en qué fotos de una colección aparece una persona, a partir de varias fotos de referencia de su rostro.
 
-Todo corre en el navegador: **ninguna imagen sale de la compu**. No hay servidor ni APIs externas: la librería y los modelos vienen incluidos en el repo (`lib/` y `models/`).
+Todo corre en el navegador: **ninguna imagen sale de la compu**. No hay servidor ni APIs externas: todo vive en **una sola carpeta** (la librería en `lib/` y los modelos en `models/`) y se abre con **doble click en `index.html`**, sin internet.
 
 > ⚠️ **Uso responsable:** pensada para colecciones propias (fotos personales, archivo familiar, eventos con consentimiento). Los datos biométricos son datos personales sensibles (Ley 25.326 en Argentina, GDPR en Europa). No la usamos para identificar desconocidos ni sobre fotos ajenas scrapeadas.
 
@@ -40,9 +40,8 @@ Foto ──► Detectar caras ──► Descriptor (vector de 128 números) ─�
 |---|---|
 | UI | HTML + CSS + JS vanilla |
 | Reconocimiento facial | [`@vladmandic/face-api`](https://github.com/vladmandic/face-api) v1.7.15 (fork mantenido de face-api.js, sobre TensorFlow.js), copiado en `lib/` |
-| Modelos | `ssdMobilenetv1` (detección), `faceLandmark68Net` (puntos de la cara), `faceRecognitionNet` (descriptor), copiados en `models/` (~12 MB) |
+| Modelos | `ssdMobilenetv1` (detección), `faceLandmark68Net` (puntos de la cara), `faceRecognitionNet` (descriptor), embebidos como `.js` en `models/` (~16 MB) para que carguen sin servidor |
 | Cache | IndexedDB (para no reprocesar la colección cada vez) |
-| Servidor local | `python -m http.server` (los modelos no cargan desde `file://`) |
 
 ---
 
@@ -55,7 +54,8 @@ face-analizador/
 ├── app.js          # lógica: carga de modelos, indexado, búsqueda
 ├── db.js           # helpers de IndexedDB (T4)
 ├── lib/            # face-api.js (incluye TensorFlow.js)
-├── models/         # pesos de los 3 modelos
+├── models/         # pesos de los 3 modelos, como .js
+├── tools/          # script que genera models/*.js
 └── README.md
 ```
 
@@ -63,11 +63,13 @@ face-analizador/
 
 ## 🚀 Cómo correrlo
 
-```bash
-python -m http.server 8000
-```
+1. Bajamos la carpeta del proyecto (en GitHub: **Code → Download ZIP**, y la descomprimimos).
+2. Doble click en `index.html` → se abre en el navegador.
+3. ¡Listo! Usamos Chrome o Edge, que son los que soportan bien la selección de carpetas.
 
-(desde la carpeta del repo). Después abrimos `http://localhost:8000` en Chrome o Edge (son los que soportan bien la selección de carpetas).
+No hace falta internet ni instalar nada. Los modelos tardan unos segundos en cargar la primera vez.
+
+> 🛠️ ¿Por qué los modelos son `.js` y no `.bin`? Porque abriendo la página con doble click (`file://`) el navegador no deja leer archivos con `fetch`, pero sí cargar scripts. Si algún día actualizamos los modelos, se regeneran con `python tools/generar-modelos.py <carpeta con .json y .bin> models/`.
 
 ---
 
