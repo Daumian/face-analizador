@@ -1,4 +1,5 @@
 * { box-sizing: border-box; }
+[hidden] { display: none !important; }
 
 body {
   margin: 0;
@@ -51,6 +52,10 @@ main {
   user-select: none;
 }
 .boton:hover { background: #1d4ed8; }
+button.boton { border: 0; font: inherit; }
+.boton:disabled { background: #9db5ea; cursor: not-allowed; }
+.boton.secundario { background: #59636e; }
+.boton.secundario:hover { background: #424a53; }
 
 .info { margin: 0.75rem 0 0; color: #424a53; }
 
@@ -60,6 +65,14 @@ main {
   gap: 0.5rem;
   margin-top: 0.75rem;
 }
+.mini { position: relative; }
+.mini .marca {
+  position: absolute;
+  right: 4px;
+  bottom: 4px;
+  font-size: 1.1rem;
+  text-shadow: 0 0 3px #fff;
+}
 .miniaturas img {
   width: 96px;
   height: 96px;
@@ -67,5 +80,20 @@ main {
   border-radius: 8px;
   border: 1px solid #d8dee4;
 }
+
+.barra-fondo {
+  margin-top: 0.75rem;
+  height: 12px;
+  border-radius: 999px;
+  background: #e5e9ef;
+  overflow: hidden;
+}
+.barra {
+  height: 100%;
+  width: 0;
+  background: #2563eb;
+  transition: width 0.2s;
+}
+.resumen p { margin: 0.4rem 0; }
 
 footer { color: #59636e; text-align: center; }

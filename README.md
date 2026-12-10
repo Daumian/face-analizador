@@ -85,11 +85,11 @@ Vamos de a una tarea y no pasamos a la siguiente hasta que la anterior funcione.
 **Listo cuando:** cargan los modelos sin errores en consola y vemos las miniaturas.
 
 ### T{2/4} — Indexado con progreso
-- [ ] Para cada referencia: detectar **una** cara y guardar su descriptor (avisar si no encuentra cara o encuentra varias).
-- [ ] Para cada foto de la colección: detectar **todas** las caras y guardar `{archivo, recuadro, descriptor}`.
-- [ ] Barra de progreso + contador ("123 / 840 fotos, 1.2 s/foto").
-- [ ] Procesar de a una foto y liberar memoria (`URL.revokeObjectURL`) para no colgar el navegador.
-- [ ] Achicar las imágenes grandes antes de detectar (ej. máx. 1024 px de lado) para ganar velocidad.
+- [x] Para cada referencia: detectar **una** cara y guardar su descriptor (avisar si no encuentra cara o encuentra varias).
+- [x] Para cada foto de la colección: detectar **todas** las caras y guardar `{archivo, recuadro, descriptor}`.
+- [x] Barra de progreso + contador ("123 / 840 fotos, 1.2 s/foto").
+- [x] Procesar de a una foto y liberar memoria (canvas temporales y `ImageBitmap.close()`) para no colgar el navegador.
+- [x] Achicar las imágenes grandes antes de detectar (ej. máx. 1024 px de lado) para ganar velocidad.
 
 **Listo cuando:** indexa una carpeta de prueba de ~50 fotos sin trabarse.
 
