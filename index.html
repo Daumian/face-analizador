@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🔎 BuscaCaras</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>🔎 BuscaCaras</h1>
+    <p class="sub">Todo corre en tu navegador: ninguna imagen sale de la compu.</p>
+    <div id="estado-modelos" class="estado cargando">⏳ Cargando modelos…</div>
+  </header>
+
+  <main>
+    <section class="zona">
+      <h2>1️⃣ Referencias</h2>
+      <p class="ayuda">Fotos de la persona que buscamos (ideal 3 a 10, con distintos ángulos y luces).</p>
+      <label class="boton">
+        📷 Elegir fotos de referencia
+        <input id="input-referencias" type="file" multiple accept="image/*" hidden>
+      </label>
+      <p id="info-referencias" class="info">Todavía no elegimos ninguna.</p>
+      <div id="miniaturas-referencias" class="miniaturas"></div>
+    </section>
+
+    <section class="zona">
+      <h2>2️⃣ Colección</h2>
+      <p class="ayuda">La carpeta donde queremos buscar (se incluyen subcarpetas).</p>
+      <label class="boton">
+        📁 Elegir carpeta
+        <input id="input-coleccion" type="file" webkitdirectory multiple hidden>
+      </label>
+      <p id="info-coleccion" class="info">Todavía no elegimos ninguna carpeta.</p>
+    </section>
+  </main>
+
+  <footer>
+    <small>⚠️ Usala solo con colecciones propias o con consentimiento. Los datos biométricos son datos sensibles.</small>
+  </footer>
+
+  <script src="lib/face-api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
